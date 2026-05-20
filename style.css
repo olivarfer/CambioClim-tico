@@ -1,0 +1,1706 @@
+/* ===== DISEÑO GENERAL ===== */
+
+:root{
+  --bosque:#2f684f;
+  --hoja:#5a9b72;
+  --musgo:#9abf87;
+  --tierra:#b69a78;
+  --arena:#f4ead7;
+  --papel:#fbf4e8;
+  --menta:#d8ead8;
+  --azul:#b9d8e6;
+  --azul-oscuro:#467385;
+  --texto:#344b43;
+  --sombra:0 16px 36px rgba(54, 87, 82, 0.16);
+}
+
+*{
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  margin:0;
+  font-family:"Segoe UI", Arial, sans-serif;
+  line-height:1.75;
+  color:var(--texto);
+  background:
+    radial-gradient(circle at 12% 8%, rgba(185,216,230,0.35), transparent 18rem),
+    radial-gradient(circle at 88% 16%, rgba(216,234,216,0.45), transparent 20rem),
+    #e6f0e3;
+}
+
+body.tema-oscuro{
+  --bosque:#b8d8c4;
+  --hoja:#94c7a4;
+  --musgo:#7fae78;
+  --tierra:#c9b693;
+  --arena:#243a36;
+  --papel:#1f332f;
+  --menta:#28433b;
+  --azul:#6f9aaa;
+  --azul-oscuro:#a9cfdd;
+  --texto:#e4efe8;
+  --sombra:0 18px 40px rgba(0, 0, 0, 0.28);
+  background:
+    radial-gradient(circle at 12% 8%, rgba(111,154,170,0.22), transparent 18rem),
+    radial-gradient(circle at 88% 16%, rgba(127,174,120,0.18), transparent 20rem),
+    #152622;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:0.24;
+  background-image:
+    radial-gradient(circle, rgba(95,155,84,0.18) 2px, transparent 2px);
+  background-size:32px 32px;
+  z-index:-1;
+}
+
+/* ===== NAVBAR ===== */
+
+nav{
+  position:fixed;
+  top:16px;
+  left:50%;
+  width:min(1320px, calc(100% - 28px));
+  transform:translateX(-50%);
+  background:rgba(251, 244, 232, 0.9);
+  backdrop-filter:blur(14px);
+  display:flex;
+  justify-content:center;
+  flex-wrap:nowrap;
+  gap:3px;
+  padding:8px;
+  z-index:1000;
+  border:1px solid rgba(95,155,84,0.18);
+  border-radius:22px;
+  box-shadow:0 14px 30px rgba(75, 102, 58, 0.18);
+}
+
+nav a{
+  color:#3f7044;
+  text-decoration:none;
+  padding:7px 8px;
+  font-weight:700;
+  font-size:0.84rem;
+  white-space:nowrap;
+  border-radius:999px;
+  transition:0.25s ease;
+}
+
+.tema-toggle{
+  min-height:34px;
+  padding:7px 9px;
+  border:0;
+  border-radius:999px;
+  background:rgba(185,216,230,0.45);
+  color:#3f7044;
+  font-weight:800;
+  font-size:0.84rem;
+  white-space:nowrap;
+  flex:0 0 auto;
+  cursor:pointer;
+  transition:0.25s ease;
+}
+
+.tema-toggle:hover{
+  transform:translateY(-2px);
+  background:rgba(216,234,216,0.8);
+}
+
+nav a:hover{
+  background:#d8ead8;
+  color:#2f6841;
+}
+
+/* ===== HEADER ===== */
+
+header{
+  position:relative;
+  min-height:96vh;
+  background:
+    linear-gradient(120deg, rgba(34,74,65,0.78), rgba(70,115,133,0.46) 55%, rgba(244,234,215,0.28)),
+    url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1950&q=80')
+    no-repeat center center/cover;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:flex-start;
+  text-align:left;
+  color:#fff8e8;
+  padding:150px max(28px, calc((100vw - 1120px) / 2)) 90px;
+  overflow:hidden;
+}
+
+header::after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  height:160px;
+  background:linear-gradient(180deg, transparent, #f4ead7);
+  pointer-events:none;
+}
+
+header h1{
+  position:relative;
+  z-index:1;
+  max-width:860px;
+  font-size:clamp(2.6rem, 7vw, 5.8rem);
+  line-height:1.02;
+  margin:0;
+  text-shadow:0 12px 34px rgba(57, 80, 61, 0.38);
+}
+
+header .btn{
+  position:relative;
+  z-index:1;
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:46px;
+  margin-top:28px;
+  padding:12px 22px;
+  background:linear-gradient(135deg, var(--musgo), var(--hoja));
+  color:white;
+  border-radius:999px;
+  text-decoration:none;
+  font-weight:800;
+  letter-spacing:0;
+  transition:0.25s ease;
+  border:0;
+  cursor:pointer;
+  box-shadow:0 12px 24px rgba(95,155,84,0.28);
+}
+
+.btn:hover{
+  background:linear-gradient(135deg, #8eb9c9, var(--hoja));
+  transform:translateY(-2px);
+}
+
+.btn:disabled{
+  cursor:not-allowed;
+  opacity:0.65;
+  transform:none;
+}
+
+.btn:focus-visible,
+.respuesta:focus-visible{
+  outline:3px solid rgba(242, 213, 126, 0.78);
+  outline-offset:3px;
+}
+
+/* ===== SECCIONES ===== */
+
+section{
+  width:min(1120px, calc(100% - 32px));
+  margin:auto;
+  padding:92px 0;
+}
+
+section > p{
+  font-size:1.06rem;
+}
+
+h2{
+  text-align:center;
+  color:var(--bosque);
+  font-size:clamp(2rem, 4vw, 3.25rem);
+  line-height:1.08;
+  margin:0 0 32px;
+}
+
+h2::after{
+  content:"";
+  display:block;
+  width:92px;
+  height:4px;
+  margin:18px auto 0;
+  background:linear-gradient(90deg, var(--azul), var(--musgo), var(--tierra));
+  border-radius:999px;
+}
+
+h3{
+  color:var(--hoja);
+  line-height:1.22;
+}
+
+/* ===== CONCEPTOS CLIMA ===== */
+
+.conceptos-clima{
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:26px;
+  margin:44px 0 64px;
+  padding:32px 0;
+}
+
+.conceptos-clima::before{
+  content:"";
+  position:absolute;
+  left:8%;
+  right:8%;
+  top:50%;
+  height:4px;
+  background:linear-gradient(90deg, var(--azul), var(--musgo), var(--tierra));
+  border-radius:999px;
+  transform:translateY(-50%);
+  opacity:0.75;
+}
+
+.concepto-item{
+  position:relative;
+  min-height:270px;
+  padding:34px 24px 28px;
+  background:rgba(251,244,232,0.36);
+  border:1px solid rgba(70,115,133,0.12);
+  border-radius:38% 62% 45% 55% / 46% 34% 66% 54%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  text-align:center;
+  box-shadow:0 18px 38px rgba(54, 87, 82, 0.12);
+  transition:0.25s ease;
+}
+
+.concepto-item:nth-child(2){
+  margin-top:34px;
+  background:rgba(216,234,216,0.48);
+  border-radius:57% 43% 52% 48% / 38% 53% 47% 62%;
+}
+
+.concepto-item:nth-child(3){
+  background:rgba(185,216,230,0.36);
+  border-radius:45% 55% 60% 40% / 58% 42% 58% 42%;
+}
+
+.concepto-item:hover{
+  transform:translateY(-5px);
+  box-shadow:0 24px 48px rgba(54, 87, 82, 0.18);
+}
+
+.concepto-item span{
+  position:absolute;
+  top:18px;
+  left:50%;
+  transform:translateX(-50%);
+  width:42px;
+  height:42px;
+  display:grid;
+  place-items:center;
+  background:var(--azul-oscuro);
+  color:#fff8e8;
+  border-radius:50%;
+  font-weight:900;
+  box-shadow:0 8px 18px rgba(70,115,133,0.24);
+}
+
+.concepto-item h3{
+  margin:30px 0 10px;
+  color:var(--bosque);
+}
+
+.concepto-item p{
+  margin:0;
+  color:#405142;
+}
+
+/* ===== CAUSAS ORBITA ===== */
+
+.causas-orbita{
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  grid-template-areas:
+    "industrial centro deforestacion"
+    "agricultura centro transporte";
+  gap:26px;
+  margin-top:42px;
+}
+
+.causas-orbita::before{
+  content:"";
+  position:absolute;
+  inset:15% 10%;
+  border:2px dashed rgba(70,115,133,0.28);
+  border-radius:50%;
+  pointer-events:none;
+}
+
+.causa-nodo{
+  position:relative;
+  z-index:1;
+  min-height:210px;
+  padding:26px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  background:rgba(251,244,232,0.54);
+  border:1px solid rgba(70,115,133,0.14);
+  border-radius:28px;
+  box-shadow:0 16px 36px rgba(54, 87, 82, 0.12);
+  transition:0.25s ease;
+}
+
+.causa-nodo::before{
+  content:"";
+  position:absolute;
+  top:18px;
+  right:18px;
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  background:rgba(185,216,230,0.7);
+  box-shadow:0 0 0 10px rgba(185,216,230,0.16);
+}
+
+.causa-nodo:nth-child(1){
+  grid-area:industrial;
+}
+
+.causa-nodo:nth-child(2){
+  grid-area:deforestacion;
+  background:rgba(216,234,216,0.58);
+}
+
+.causa-nodo:nth-child(3){
+  grid-area:centro;
+}
+
+.causa-nodo:nth-child(4){
+  grid-area:agricultura;
+  background:rgba(216,234,216,0.5);
+}
+
+.causa-nodo:nth-child(5){
+  grid-area:transporte;
+  background:rgba(185,216,230,0.38);
+}
+
+.causa-centro{
+  min-height:100%;
+  align-self:stretch;
+  background:linear-gradient(145deg, rgba(185,216,230,0.64), rgba(216,234,216,0.76));
+  border:1px solid rgba(70,115,133,0.22);
+  text-align:center;
+}
+
+.causa-centro::before{
+  left:50%;
+  right:auto;
+  top:22px;
+  transform:translateX(-50%);
+  background:var(--azul-oscuro);
+}
+
+.causa-nodo:hover{
+  transform:translateY(-5px);
+  box-shadow:0 24px 48px rgba(54, 87, 82, 0.18);
+}
+
+.causa-nodo h3{
+  margin:18px 0 10px;
+  color:var(--bosque);
+}
+
+.causa-nodo p{
+  margin:0;
+  color:#405142;
+}
+
+/* ===== RESPONSABILIDAD ===== */
+
+.responsabilidad-evidencia{
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  gap:14px;
+  margin:38px 0 56px;
+  padding:18px;
+  background:rgba(251,244,232,0.42);
+  border:1px solid rgba(70,115,133,0.12);
+  border-radius:32px;
+  box-shadow:0 16px 34px rgba(54, 87, 82, 0.1);
+}
+
+.evidencia-item{
+  position:relative;
+  padding:22px 18px;
+  min-height:170px;
+  background:rgba(251,244,232,0.72);
+  border-radius:24px;
+  border:1px solid rgba(70,115,133,0.1);
+  color:#405142;
+  overflow:hidden;
+}
+
+.evidencia-item::before{
+  content:"";
+  position:absolute;
+  right:-22px;
+  top:-22px;
+  width:80px;
+  height:80px;
+  border-radius:50%;
+  background:rgba(185,216,230,0.3);
+}
+
+.evidencia-item strong{
+  display:block;
+  margin-bottom:10px;
+  color:var(--bosque);
+  font-size:1.05rem;
+}
+
+.impactos-planeta{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:18px;
+  margin-top:32px;
+}
+
+.impacto-item{
+  position:relative;
+  padding:26px;
+  min-height:190px;
+  background:linear-gradient(145deg, rgba(251,244,232,0.66), rgba(224,238,229,0.55));
+  border:1px solid rgba(70,115,133,0.12);
+  border-radius:28px;
+  box-shadow:0 14px 32px rgba(54, 87, 82, 0.11);
+  overflow:hidden;
+  transition:0.25s ease;
+}
+
+.impacto-item::before{
+  content:"";
+  position:absolute;
+  left:22px;
+  top:22px;
+  width:12px;
+  height:12px;
+  background:var(--azul-oscuro);
+  border-radius:50%;
+  box-shadow:
+    22px 0 0 rgba(154,191,135,0.8),
+    44px 0 0 rgba(185,216,230,0.9);
+}
+
+.impacto-item:hover{
+  transform:translateY(-5px);
+  box-shadow:0 22px 44px rgba(54, 87, 82, 0.16);
+}
+
+.impacto-item h3{
+  margin:36px 0 10px;
+  color:var(--bosque);
+}
+
+.impacto-item p{
+  margin:0;
+  color:#405142;
+}
+
+/* ===== TARJETAS ===== */
+
+.tarjeta,
+.grafico,
+.evento{
+  background:linear-gradient(145deg, rgba(251,244,232,0.98), rgba(224,238,229,0.95));
+  border:1px solid rgba(95,155,84,0.16);
+  box-shadow:var(--sombra);
+}
+
+.tarjeta{
+  position:relative;
+  padding:26px;
+  margin:20px 0;
+  border-radius:22px;
+  overflow:hidden;
+  transition:0.25s ease;
+}
+
+.tarjeta::before{
+  content:"";
+  position:absolute;
+  inset:0 auto 0 0;
+  width:7px;
+  background:linear-gradient(180deg, var(--azul), var(--musgo), var(--tierra));
+}
+
+.tarjeta:hover,
+.grafico:hover,
+.evento:hover{
+  transform:translateY(-3px) rotate(-0.2deg);
+  box-shadow:0 22px 45px rgba(70, 105, 58, 0.2);
+}
+
+.tarjeta p,
+.grafico p,
+.evento{
+  color:#405142;
+}
+
+/* ===== TIMELINE ===== */
+
+.timeline{
+  position:relative;
+  margin-top:42px;
+  padding-left:42px;
+}
+
+.timeline::before{
+  content:"";
+  position:absolute;
+  left:18px;
+  top:0;
+  bottom:0;
+  width:4px;
+  background:linear-gradient(180deg, var(--azul), var(--musgo), var(--hoja));
+  border-radius:999px;
+}
+
+.evento{
+  position:relative;
+  padding:20px 22px;
+  margin-bottom:24px;
+  border-radius:18px;
+}
+
+.evento::before{
+  content:"";
+  position:absolute;
+  left:-31px;
+  top:24px;
+  width:16px;
+  height:16px;
+  background:#fff8e8;
+  border:5px solid var(--hoja);
+  border-radius:50%;
+  box-shadow:0 0 0 6px rgba(159,189,97,0.2);
+}
+
+/* ===== GRID ===== */
+
+.acciones,
+.graficos{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:24px;
+}
+
+.acciones .tarjeta,
+.graficos .grafico{
+  height:100%;
+  margin:0;
+}
+
+.grafico{
+  padding:24px;
+  border-radius:20px;
+  transition:0.25s ease;
+}
+
+/* ===== DATOS Y ESTADISTICAS ===== */
+
+.datos-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:24px;
+}
+
+.dato-etiqueta{
+  display:inline-flex;
+  align-items:center;
+  width:max-content;
+  padding:6px 12px;
+  background:rgba(185,216,230,0.55);
+  color:var(--azul-oscuro);
+  border-radius:999px;
+  font-size:0.85rem;
+  font-weight:800;
+}
+
+.linea-visual{
+  margin:20px 0 8px;
+  padding:18px;
+  border-radius:18px;
+  background:rgba(255,255,255,0.26);
+  border:1px solid rgba(70,115,133,0.14);
+}
+
+.linea-visual svg{
+  display:block;
+  width:100%;
+  height:auto;
+}
+
+.linea-visual polyline{
+  fill:none;
+  stroke:var(--azul-oscuro);
+  stroke-width:8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.linea-visual circle{
+  fill:var(--papel);
+  stroke:var(--hoja);
+  stroke-width:5;
+}
+
+.linea-anos{
+  display:flex;
+  justify-content:space-between;
+  color:#557067;
+  font-weight:800;
+  font-size:0.9rem;
+}
+
+.dato-grande{
+  margin:14px 0 4px;
+  color:var(--azul-oscuro);
+  font-size:clamp(2.2rem, 6vw, 4rem);
+  line-height:1;
+  font-weight:900;
+}
+
+.dato-fuente{
+  margin:8px 0 18px;
+  color:#557067;
+  font-weight:800;
+}
+
+.emisiones-panel{
+  display:grid;
+  grid-template-columns:minmax(250px, 1fr) minmax(180px, 0.8fr);
+  gap:24px;
+  align-items:center;
+  margin:16px 0 22px;
+}
+
+.donut-emisiones{
+  position:relative;
+  width:min(100%, 360px);
+  aspect-ratio:1;
+  margin:auto;
+}
+
+.anillo-externo,
+.anillo-interno{
+  position:absolute;
+  border-radius:50%;
+}
+
+.anillo-externo{
+  inset:0;
+  background:
+    conic-gradient(
+      from -90deg,
+      #d0b14b 0deg 114.8deg,
+      #b89738 114.8deg 173.1deg,
+      #a28231 173.1deg 236.1deg,
+      #8c7432 236.1deg 323.5deg,
+      #8aa840 323.5deg 344.4deg,
+      #6c8b35 344.4deg 359deg,
+      #a83f40 359deg 360deg
+    );
+  box-shadow:inset 0 0 0 15px rgba(251,244,232,0.88);
+}
+
+.anillo-externo::after{
+  content:"";
+  position:absolute;
+  inset:52px;
+  border-radius:50%;
+  background:rgba(251,244,232,0.94);
+}
+
+.anillo-interno{
+  inset:84px;
+  background:
+    conic-gradient(
+      from -90deg,
+      #efcf58 0deg 263.5deg,
+      #8fb33f 263.5deg 329.7deg,
+      #c4514a 329.7deg 348.4deg,
+      #d8976c 348.4deg 360deg
+    );
+  box-shadow:0 0 0 10px rgba(251,244,232,0.9);
+}
+
+.anillo-interno::after{
+  content:"";
+  position:absolute;
+  inset:58px;
+  border-radius:50%;
+  background:#fbf4e8;
+}
+
+.leyenda-emisiones{
+  display:grid;
+  gap:12px;
+}
+
+.leyenda-item{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 12px;
+  background:rgba(255,255,255,0.22);
+  border:1px solid rgba(70,115,133,0.12);
+  border-radius:14px;
+  color:#405142;
+  font-size:0.92rem;
+}
+
+.leyenda-item span{
+  width:14px;
+  height:14px;
+  flex:0 0 14px;
+  border-radius:50%;
+}
+
+.leyenda-item b{
+  color:#344b43;
+}
+
+.leyenda-item.energia span{
+  background:#efcf58;
+}
+
+.leyenda-item.agricultura span{
+  background:#8fb33f;
+}
+
+.leyenda-item.industria span{
+  background:#c4514a;
+}
+
+.leyenda-item.residuos span{
+  background:#d8976c;
+}
+
+.subsectores-emisiones{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.subsectores-emisiones span{
+  padding:7px 10px;
+  background:rgba(185,216,230,0.32);
+  color:#46665e;
+  border-radius:999px;
+  font-size:0.86rem;
+  font-weight:800;
+}
+
+.estadisticas{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:18px;
+  margin-top:24px;
+}
+
+.mini-dato{
+  padding:22px;
+  background:linear-gradient(145deg, rgba(251,244,232,0.96), rgba(216,234,216,0.92));
+  border:1px solid rgba(70,115,133,0.13);
+  border-radius:20px;
+  box-shadow:var(--sombra);
+}
+
+.mini-dato strong{
+  display:block;
+  color:var(--azul-oscuro);
+  font-size:2rem;
+  line-height:1;
+  margin-bottom:10px;
+}
+
+.mini-dato span{
+  display:block;
+  color:#405142;
+  font-weight:700;
+}
+
+/* ===== COLOMBIA CREATIVA ===== */
+
+.colombia-ruta{
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:28px 58px;
+  margin-top:44px;
+}
+
+.colombia-ruta::before{
+  content:"";
+  position:absolute;
+  top:28px;
+  bottom:28px;
+  left:50%;
+  width:5px;
+  background:linear-gradient(180deg, var(--azul), var(--musgo), var(--tierra));
+  border-radius:999px;
+  transform:translateX(-50%);
+  opacity:0.8;
+}
+
+.colombia-punto{
+  position:relative;
+  padding:28px;
+  background:rgba(251,244,232,0.5);
+  border:1px solid rgba(70,115,133,0.14);
+  border-radius:26px;
+  box-shadow:0 18px 40px rgba(54, 87, 82, 0.12);
+  transition:0.25s ease;
+}
+
+.colombia-punto:nth-child(even){
+  transform:translateY(46px);
+  background:rgba(216,234,216,0.45);
+}
+
+.colombia-punto::before{
+  content:"";
+  position:absolute;
+  top:32px;
+  width:22px;
+  height:22px;
+  background:var(--papel);
+  border:6px solid var(--azul-oscuro);
+  border-radius:50%;
+  box-shadow:0 0 0 9px rgba(185,216,230,0.3);
+}
+
+.colombia-punto:nth-child(odd)::before{
+  right:-42px;
+}
+
+.colombia-punto:nth-child(even)::before{
+  left:-42px;
+  border-color:var(--hoja);
+}
+
+.colombia-punto:hover{
+  transform:translateY(-4px);
+  box-shadow:0 24px 52px rgba(54, 87, 82, 0.18);
+}
+
+.colombia-punto:nth-child(even):hover{
+  transform:translateY(38px);
+}
+
+.colombia-punto h3{
+  margin-top:0;
+  color:var(--bosque);
+}
+
+.colombia-punto p{
+  margin-bottom:0;
+  color:#405142;
+}
+
+/* ===== POLITICA CLIMATICA ===== */
+
+.politica-panel{
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:18px;
+  margin-top:42px;
+}
+
+.politica-documento{
+  position:relative;
+  padding:28px 26px 26px;
+  background:rgba(251,244,232,0.64);
+  border:1px solid rgba(70,115,133,0.13);
+  border-radius:28px;
+  box-shadow:0 16px 34px rgba(54, 87, 82, 0.11);
+  overflow:hidden;
+  transition:0.25s ease;
+}
+
+.politica-documento::before{
+  content:"";
+  position:absolute;
+  right:22px;
+  left:auto;
+  top:22px;
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  background:var(--papel);
+  border:6px solid var(--azul-oscuro);
+  box-shadow:0 0 0 9px rgba(185,216,230,0.22);
+}
+
+.politica-documento::after{
+  content:"";
+  position:absolute;
+  left:0;
+  top:0;
+  bottom:0;
+  width:8px;
+  background:linear-gradient(180deg, var(--azul), var(--musgo), var(--tierra));
+  border-radius:999px;
+  opacity:0.75;
+}
+
+.politica-documento:hover{
+  transform:translateY(-4px);
+  box-shadow:0 22px 46px rgba(54, 87, 82, 0.16);
+}
+
+.politica-principal{
+  grid-column:1 / -1;
+  padding-right:110px;
+  background:
+    radial-gradient(circle at 88% 24%, rgba(185,216,230,0.34), transparent 8rem),
+    linear-gradient(145deg, rgba(251,244,232,0.74), rgba(216,234,216,0.56));
+}
+
+.politica-principal::before{
+  right:34px;
+  top:50%;
+  transform:translateY(-50%);
+  width:60px;
+  height:60px;
+  border-color:var(--hoja);
+}
+
+.politica-principal::after{
+  left:0;
+  right:auto;
+  top:0;
+  bottom:0;
+  height:auto;
+}
+
+.politica-documento h3{
+  margin-top:0;
+  color:var(--bosque);
+}
+
+.politica-documento p,
+.politica-documento li{
+  color:#405142;
+}
+
+.politica-documento ul{
+  margin-bottom:0;
+}
+
+/* ===== ODS INTERACTIVOS ===== */
+
+.ods-tablero{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(170px, 1fr));
+  gap:16px;
+  counter-reset:ods;
+}
+
+.ods-item{
+  position:relative;
+  min-height:172px;
+  padding:20px 18px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  overflow:hidden;
+  border-radius:24px;
+  background:
+    radial-gradient(circle at top right, rgba(185,216,230,0.18), transparent 7rem),
+    linear-gradient(145deg, rgba(251,244,232,0.96), rgba(236,242,229,0.92));
+  border:1px solid rgba(70,115,133,0.1);
+  box-shadow:0 10px 24px rgba(54, 87, 82, 0.1);
+  transition:0.25s ease;
+}
+
+.ods-item::before{
+  content:"";
+  position:absolute;
+  width:78px;
+  height:78px;
+  right:-18px;
+  top:-18px;
+  background:rgba(185,216,230,0.24);
+  border-radius:50%;
+  transition:0.25s ease;
+}
+
+.ods-item::after{
+  content:"";
+  position:absolute;
+  inset:auto 18px 18px auto;
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  border:2px solid rgba(70,115,133,0.12);
+}
+
+.ods-item:hover{
+  transform:translateY(-5px);
+  box-shadow:0 18px 36px rgba(54, 87, 82, 0.14);
+}
+
+.ods-item:hover::before{
+  transform:scale(1.28);
+}
+
+.ods-item:nth-child(3n+1){
+  background:
+    radial-gradient(circle at top right, rgba(185,216,230,0.18), transparent 7rem),
+    linear-gradient(145deg, rgba(251,244,232,0.96), rgba(236,242,229,0.92));
+}
+
+.ods-item:nth-child(3n+2){
+  background:
+    radial-gradient(circle at top right, rgba(216,234,216,0.22), transparent 7rem),
+    linear-gradient(145deg, rgba(247,239,225,0.96), rgba(235,243,232,0.9));
+}
+
+.ods-item:nth-child(3n){
+  background:
+    radial-gradient(circle at top right, rgba(185,216,230,0.16), transparent 7rem),
+    linear-gradient(145deg, rgba(239,246,237,0.94), rgba(251,244,232,0.94));
+}
+
+.ods-item h3{
+  position:absolute;
+  top:16px;
+  left:18px;
+  margin:0;
+  color:#53746b;
+  font-size:1.38rem;
+  font-weight:900;
+}
+
+.ods-item p{
+  position:relative;
+  z-index:1;
+  margin:62px 0 0;
+  color:#4d6158;
+  font-size:0.95rem;
+  line-height:1.55;
+}
+
+.ods-item strong{
+  color:var(--bosque);
+}
+
+/* ===== ACCIONES GUIA ===== */
+
+.acciones-guia{
+  display:grid;
+  grid-template-columns:repeat(4, minmax(0, 1fr));
+  gap:18px;
+  margin:42px 0 24px;
+}
+
+.accion-habito{
+  position:relative;
+  min-height:245px;
+  padding:28px 22px;
+  background:rgba(251,244,232,0.62);
+  border:1px solid rgba(70,115,133,0.12);
+  border-radius:30px 30px 12px 30px;
+  box-shadow:0 16px 34px rgba(54, 87, 82, 0.12);
+  overflow:hidden;
+  transition:0.25s ease;
+}
+
+.accion-habito::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:9px;
+  background:linear-gradient(90deg, var(--azul), var(--musgo));
+}
+
+.accion-habito::after{
+  content:"";
+  position:absolute;
+  right:-28px;
+  bottom:-28px;
+  width:92px;
+  height:92px;
+  border-radius:50%;
+  background:rgba(185,216,230,0.24);
+}
+
+.accion-habito:nth-child(even){
+  margin-top:28px;
+  background:rgba(224,238,229,0.62);
+}
+
+.accion-habito:hover{
+  transform:translateY(-5px);
+  box-shadow:0 24px 48px rgba(54, 87, 82, 0.16);
+}
+
+.accion-habito h3{
+  margin:0 0 18px;
+  color:var(--bosque);
+}
+
+.accion-habito ul,
+.reciclaje-guia ul{
+  margin:0;
+  padding-left:1.1rem;
+}
+
+.accion-habito li,
+.reciclaje-guia li{
+  margin:8px 0;
+}
+
+.reciclaje-guia{
+  position:relative;
+  margin-top:34px;
+  padding:32px;
+  background:
+    linear-gradient(145deg, rgba(251,244,232,0.74), rgba(224,238,229,0.64));
+  border:1px solid rgba(70,115,133,0.13);
+  border-radius:34px;
+  box-shadow:0 18px 40px rgba(54, 87, 82, 0.12);
+  overflow:hidden;
+}
+
+.reciclaje-guia::before{
+  content:"";
+  position:absolute;
+  inset:18px auto 18px 18px;
+  width:8px;
+  background:linear-gradient(180deg, var(--azul), var(--musgo), var(--tierra));
+  border-radius:999px;
+}
+
+.reciclaje-guia > div{
+  padding-left:20px;
+}
+
+.reciclaje-guia h3{
+  margin-top:0;
+  color:var(--bosque);
+}
+
+.frase-accion{
+  width:min(760px, 100%);
+  margin:42px auto 0;
+  padding:24px 28px;
+  text-align:center;
+  font-size:1.35rem;
+  line-height:1.35;
+  font-weight:900;
+  color:var(--bosque);
+  background:rgba(185,216,230,0.24);
+  border:1px solid rgba(70,115,133,0.12);
+  border-radius:999px;
+  box-shadow:0 14px 30px rgba(54, 87, 82, 0.1);
+}
+
+/* ===== JUEGO CLIMATICO ===== */
+
+.juego-clima{
+  display:grid;
+  grid-template-columns:minmax(0, 1.35fr) minmax(240px, 0.65fr);
+  gap:24px;
+  align-items:stretch;
+}
+
+.juego-panel,
+.juego-ayuda{
+  background:linear-gradient(145deg, rgba(251,244,232,0.74), rgba(224,238,229,0.62));
+  border:1px solid rgba(70,115,133,0.13);
+  border-radius:34px;
+  box-shadow:0 18px 40px rgba(54, 87, 82, 0.12);
+}
+
+.juego-panel{
+  padding:30px;
+}
+
+.juego-marcador{
+  display:grid;
+  grid-template-columns:repeat(2, 1fr);
+  gap:14px;
+  margin-bottom:20px;
+}
+
+.juego-marcador div{
+  padding:16px;
+  background:rgba(251,244,232,0.58);
+  border:1px solid rgba(70,115,133,0.12);
+  border-radius:22px;
+}
+
+.juego-marcador span{
+  display:block;
+  color:#557067;
+  font-weight:800;
+}
+
+.juego-marcador strong{
+  display:block;
+  color:var(--bosque);
+  font-size:2rem;
+  line-height:1;
+}
+
+.carta-juego{
+  position:relative;
+  min-height:230px;
+  padding:34px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  background:
+    radial-gradient(circle at top right, rgba(185,216,230,0.28), transparent 9rem),
+    rgba(251,244,232,0.7);
+  border:1px solid rgba(70,115,133,0.12);
+  border-radius:30px;
+  overflow:hidden;
+}
+
+.carta-juego::before{
+  content:"";
+  position:absolute;
+  inset:0 auto 0 0;
+  width:10px;
+  background:linear-gradient(180deg, var(--azul), var(--musgo), var(--tierra));
+}
+
+.carta-juego span{
+  width:max-content;
+  padding:6px 12px;
+  color:var(--azul-oscuro);
+  background:rgba(185,216,230,0.35);
+  border-radius:999px;
+  font-weight:900;
+}
+
+.carta-juego h3{
+  margin:18px 0 10px;
+  color:var(--bosque);
+  font-size:clamp(1.7rem, 4vw, 2.6rem);
+}
+
+.carta-juego p{
+  margin:0;
+  color:#405142;
+}
+
+.controles-juego{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:18px;
+}
+
+.btn-secundario{
+  background:linear-gradient(135deg, #8eb9c9, var(--azul-oscuro));
+}
+
+.btn-reiniciar{
+  margin-top:8px;
+  background:linear-gradient(135deg, var(--tierra), var(--hoja));
+}
+
+.mensaje-juego{
+  min-height:30px;
+  margin:16px 0 0;
+  color:var(--bosque);
+  font-weight:900;
+}
+
+.juego-ayuda{
+  padding:28px;
+}
+
+.juego-ayuda h3{
+  margin-top:0;
+  color:var(--bosque);
+}
+
+.juego-ayuda p{
+  color:#405142;
+}
+
+.mini-reglas{
+  display:grid;
+  gap:10px;
+  margin-top:18px;
+}
+
+.mini-reglas span{
+  padding:10px 12px;
+  background:rgba(185,216,230,0.26);
+  border:1px solid rgba(70,115,133,0.1);
+  border-radius:999px;
+  color:#46665e;
+  font-weight:800;
+}
+
+ul{
+  padding-left:1.2rem;
+}
+
+li::marker{
+  color:var(--musgo);
+}
+
+/* ===== EVALUACIÓN ===== */
+
+#evalua{
+  width:min(1180px, calc(100% - 32px));
+}
+
+#contenedor-preguntas .tarjeta{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  border-top:4px solid rgba(185,216,230,0.95);
+}
+
+#contenedor-preguntas h3{
+  margin-top:0;
+  color:var(--bosque);
+}
+
+#contenedor-preguntas p{
+  margin:2px 0;
+}
+
+.respuesta{
+  width:100%;
+  min-height:46px;
+  padding:12px 14px;
+  margin-top:auto;
+  border-radius:16px;
+  border:1px solid rgba(95,155,84,0.28);
+  font-size:1rem;
+  background:#f8efe1;
+  color:var(--texto);
+}
+
+.respuesta::placeholder{
+  color:#87947e;
+}
+
+.resultado{
+  min-height:28px;
+  margin-top:6px;
+  font-weight:800;
+}
+
+.resultado.correcto{
+  color:#226b37;
+}
+
+.resultado.incorrecto{
+  color:#a83b2d;
+}
+
+.tarjeta.acierto{
+  border-color:rgba(95,155,84,0.38);
+  background:linear-gradient(145deg, #fbf4e8, #d8ead8);
+}
+
+.tarjeta.error{
+  border-color:rgba(168,59,45,0.32);
+  background:linear-gradient(145deg, #fbf4e8, #ead8cf);
+}
+
+/* ===== FOOTER ===== */
+
+footer{
+  background:linear-gradient(135deg, #2f684f, #467385);
+  color:#fff8e8;
+  text-align:center;
+  padding:28px;
+  margin-top:40px;
+}
+
+body.tema-oscuro nav,
+body.tema-oscuro .tarjeta,
+body.tema-oscuro .grafico,
+body.tema-oscuro .evento,
+body.tema-oscuro .concepto-item,
+body.tema-oscuro .causa-nodo,
+body.tema-oscuro .responsabilidad-evidencia,
+body.tema-oscuro .evidencia-item,
+body.tema-oscuro .impacto-item,
+body.tema-oscuro .mini-dato,
+body.tema-oscuro .colombia-punto,
+body.tema-oscuro .politica-documento,
+body.tema-oscuro .ods-item,
+body.tema-oscuro .accion-habito,
+body.tema-oscuro .reciclaje-guia,
+body.tema-oscuro .frase-accion,
+body.tema-oscuro .juego-panel,
+body.tema-oscuro .juego-ayuda,
+body.tema-oscuro .juego-marcador div,
+body.tema-oscuro .carta-juego{
+  background:linear-gradient(145deg, rgba(31,51,47,0.92), rgba(40,67,59,0.82));
+  border-color:rgba(169,207,221,0.16);
+  box-shadow:var(--sombra);
+}
+
+body.tema-oscuro nav a,
+body.tema-oscuro .tema-toggle{
+  color:#e4efe8;
+}
+
+body.tema-oscuro nav a:hover,
+body.tema-oscuro .tema-toggle:hover{
+  background:rgba(169,207,221,0.16);
+}
+
+body.tema-oscuro p,
+body.tema-oscuro li,
+body.tema-oscuro .tarjeta p,
+body.tema-oscuro .grafico p,
+body.tema-oscuro .evento,
+body.tema-oscuro .concepto-item p,
+body.tema-oscuro .causa-nodo p,
+body.tema-oscuro .evidencia-item,
+body.tema-oscuro .impacto-item p,
+body.tema-oscuro .politica-documento p,
+body.tema-oscuro .politica-documento li,
+body.tema-oscuro .ods-item p,
+body.tema-oscuro .accion-habito li,
+body.tema-oscuro .reciclaje-guia li,
+body.tema-oscuro .juego-ayuda p,
+body.tema-oscuro .carta-juego p{
+  color:#d7e5dc;
+}
+
+body.tema-oscuro .respuesta{
+  background:#203631;
+  color:#e4efe8;
+  border-color:rgba(169,207,221,0.22);
+}
+
+body.tema-oscuro .linea-visual,
+body.tema-oscuro .mini-reglas span,
+body.tema-oscuro .subsectores-emisiones span{
+  background:rgba(169,207,221,0.12);
+  border-color:rgba(169,207,221,0.14);
+  color:#d7e5dc;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media(max-width:768px){
+  nav{
+    top:8px;
+    width:calc(100% - 16px);
+    max-height:none;
+    overflow-x:auto;
+    overflow-y:hidden;
+    justify-content:flex-start;
+  }
+
+  nav a{
+    font-size:0.85rem;
+    padding:7px 9px;
+  }
+
+  header{
+    min-height:88vh;
+    padding:150px 22px 80px;
+  }
+
+  section{
+    padding:68px 0;
+  }
+
+  .conceptos-clima{
+    grid-template-columns:1fr;
+    gap:18px;
+    margin:34px 0 48px;
+  }
+
+  .conceptos-clima::before{
+    left:50%;
+    right:auto;
+    top:24px;
+    bottom:24px;
+    width:4px;
+    height:auto;
+    transform:translateX(-50%);
+  }
+
+  .concepto-item,
+  .concepto-item:nth-child(2),
+  .concepto-item:nth-child(3){
+    min-height:auto;
+    margin-top:0;
+    border-radius:24px;
+  }
+
+  .causas-orbita{
+    grid-template-columns:1fr;
+    grid-template-areas:
+      "centro"
+      "industrial"
+      "deforestacion"
+      "agricultura"
+      "transporte";
+  }
+
+  .causas-orbita::before{
+    inset:20px auto 20px 18px;
+    width:4px;
+    border:0;
+    background:linear-gradient(180deg, var(--azul), var(--musgo), var(--tierra));
+    border-radius:999px;
+  }
+
+  .causa-nodo,
+  .causa-centro{
+    min-height:auto;
+    text-align:left;
+    padding-left:56px;
+  }
+
+  .causa-nodo::before,
+  .causa-centro::before{
+    left:12px;
+    right:auto;
+    top:26px;
+    transform:none;
+  }
+
+  .responsabilidad-evidencia{
+    grid-template-columns:1fr;
+  }
+
+  .impactos-planeta{
+    grid-template-columns:1fr;
+  }
+
+  .colombia-ruta{
+    grid-template-columns:1fr;
+    gap:18px;
+  }
+
+  .colombia-ruta::before{
+    left:18px;
+  }
+
+  .colombia-punto,
+  .colombia-punto:nth-child(even),
+  .colombia-punto:hover,
+  .colombia-punto:nth-child(even):hover{
+    transform:none;
+  }
+
+  .colombia-punto{
+    padding-left:56px;
+  }
+
+  .colombia-punto:nth-child(odd)::before,
+  .colombia-punto:nth-child(even)::before{
+    left:7px;
+    right:auto;
+  }
+
+  .politica-panel{
+    grid-template-columns:1fr;
+  }
+
+  .politica-principal{
+    grid-column:auto;
+    padding-right:26px;
+  }
+
+  .politica-principal::before{
+    display:none;
+  }
+
+  .ods-tablero{
+    grid-template-columns:1fr;
+  }
+
+  .acciones-guia{
+    grid-template-columns:1fr;
+  }
+
+  .accion-habito,
+  .accion-habito:nth-child(even){
+    min-height:auto;
+    margin-top:0;
+  }
+
+  .reciclaje-guia{
+    padding:26px 22px;
+  }
+
+  .frase-accion{
+    border-radius:24px;
+    font-size:1.1rem;
+  }
+
+  .juego-clima{
+    grid-template-columns:1fr;
+  }
+
+  .juego-panel{
+    padding:22px;
+  }
+
+  .juego-marcador{
+    grid-template-columns:1fr;
+  }
+
+  .controles-juego{
+    flex-direction:column;
+  }
+
+  .tarjeta,
+  .grafico,
+  .evento{
+    padding:20px;
+  }
+
+  .timeline{
+    padding-left:28px;
+  }
+
+  .timeline::before{
+    left:10px;
+  }
+
+  .evento::before{
+    left:-26px;
+  }
+
+  .emisiones-panel{
+    grid-template-columns:1fr;
+  }
+
+  .donut-emisiones{
+    max-width:300px;
+  }
+
+  .anillo-interno{
+    inset:72px;
+  }
+
+}
